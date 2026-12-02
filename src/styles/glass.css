@@ -1,0 +1,5 @@
+@layer components {
+  .glass {
+    @apply bg-white/15 backdrop-blur-md border border-white/75 shadow-lg;
+  }
+}

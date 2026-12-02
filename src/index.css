@@ -1,1 +1,32 @@
 @import "tailwindcss";
+@import "./styles/glass.css";
+
+body {
+  min-height: 100vh;
+
+  background:
+    radial-gradient(circle at 15% 15%, rgb(26, 40, 73), transparent 50%),
+    radial-gradient(circle at 15% 15%, rgb(0, 0, 0), transparent 85%),
+    radial-gradient(circle at 90% 20%, rgb(245, 181, 83), transparent 50%),
+    linear-gradient(135deg, #505bda, #b063c5, #ffaac3);
+
+  background-attachment: fixed;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.45) 0px,
+    rgba(255, 255, 255, 0.45) 1px,
+    rgba(100, 80, 160, 0.08) 2px,
+    transparent 3px,
+    transparent 5px
+  );
+
+  opacity: 0.5;
+}

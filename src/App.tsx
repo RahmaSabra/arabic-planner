@@ -1,3 +1,9 @@
 export default function App() {
-  return <h1>placeholder text</h1>;
+  return (
+    <main className="flex justify-center items-center">
+      <div className="glass p-6 rounded-2xl text-white">
+        <h1>Arabic Planner</h1>
+      </div>
+    </main>
+  );
 }
