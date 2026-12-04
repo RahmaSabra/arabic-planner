@@ -1,0 +1,251 @@
+{
+  "course": {
+    "title": "مراجعة اللغة العربية",
+    "language": "ar",
+    "source": "بسّطها",
+    "lectures": [
+      {
+        "id": "nahw",
+        "name": "النحو",
+        "lectures": [
+          {
+            "id": "al-asmaa-al-khamsa",
+            "title": "الأسماء الخمسة",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/4675/video/909631"
+          },
+          {
+            "id": "al-jumla-al-feleya",
+            "title": "الجملة الفعلية",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/4833/video/909615"
+          },
+          {
+            "id": "al-jumla-al-esmeya",
+            "title": "الجملة الاسمية + تدريبات الحصة",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5006/video/909597"
+          },
+          {
+            "id": "kad-wa-kan",
+            "title": "كاد وكان",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5217/video/909577"
+          },
+          {
+            "id": "al-mamnoo-men-al-sarf",
+            "title": "الممنوع من الصرف",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5547/video/909553"
+          },
+          {
+            "id": "inna-wa-akhawatuha",
+            "title": "إنّ وأخواتها",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5965/video/909514"
+          },
+          {
+            "id": "al-naat",
+            "title": "النعت",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/6158/video/909495"
+          },
+          {
+            "id": "al-badal",
+            "title": "البدل",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/6318/video/909477"
+          }
+        ]
+      },
+      {
+        "id": "balagha",
+        "name": "البلاغة",
+        "lectures": [
+          {
+            "id": "al-asaleeb",
+            "title": "الأساليب «الخبري - الإنشائي»",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/4675/video/909632"
+          },
+          {
+            "id": "tashbeeh-review",
+            "title": "مراجعة تأسيسية للبلاغة «التشبيه»",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5217/video/909570"
+          },
+          {
+            "id": "tashbeeh-al-morakkab",
+            "title": "تابع التشبيه المركب",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5792/video/909532"
+          },
+          {
+            "id": "al-itnab",
+            "title": "الإطناب",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5965/video/909511"
+          },
+          {
+            "id": "al-ijaz",
+            "title": "الإيجاز",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5965/video/909512"
+          },
+          {
+            "id": "al-esteara",
+            "title": "الاستعارة",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/6158/video/909496"
+          },
+          {
+            "id": "al-kinaya-review",
+            "title": "مراجعة الكناية",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/6318/video/909482"
+          },
+          {
+            "id": "al-majaz-al-morsal-review",
+            "title": "مراجعة على المجاز المرسل",
+            "url": null
+          },
+          {
+            "id": "al-mohassenat-al-lafzeya",
+            "title": "المحسنات اللفظية «مراجعة على ما سبق»",
+            "url": null,
+            "optional": true
+          }
+        ]
+      },
+      {
+        "id": "nosoos",
+        "name": "النصوص",
+        "lectures": [
+          {
+            "id": "alelm-w-alqanoun-part-1",
+            "title": "نص «العلم بين القانون والضمير» ج1",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/4833/video/909614"
+          },
+          {
+            "id": "alelm-w-alqanoun-part-2",
+            "title": "نص «العلم بين القانون والضمير» ج2",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5006/video/909599"
+          },
+          {
+            "id": "al-akhlaq",
+            "title": "نص «الأخلاق»",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5217/video/909571"
+          },
+          {
+            "id": "alelm-noor",
+            "title": "نص «العلم نور»",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5547/video/909554"
+          },
+          {
+            "id": "technology-public-opinion",
+            "title": "نص «التقنية وصناعة الرأي العام»",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5792/video/909534"
+          },
+          {
+            "id": "between-taste-and-reason",
+            "title": "تحليل وتدريبات على نص «التقنية وصناعة الرأي العام»",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5965/video/909515"
+          },
+          {
+            "id": "word-and-guarding-tongue",
+            "title": "نص «بين الذوق والعقل»",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/6318/video/909479"
+          },
+          {
+            "id": "human-rights",
+            "title": "تدريبات على نص «بين الذوق والعقل»",
+            "url": null
+          },
+          {
+            "id": "nosoos-lecture-9",
+            "title": "نص «أثر الكلمة وحفظ اللسان»",
+            "url": null
+          },
+          {
+            "id": "nosoos-lecture-10",
+            "title": "نص «حقوق الإنسان بين العالمية والخصوصية»",
+            "url": null
+          }
+        ]
+      },
+      {
+        "id": "taabeer",
+        "name": "التعبير",
+        "lectures": [
+          {
+            "id": "argumentative-paragraph",
+            "title": "الفقرة الحجاجية",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5006/video/909598"
+          },
+          {
+            "id": "critical-paragraph",
+            "title": "الفقرة النقدية",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5217/video/909573"
+          },
+          {
+            "id": "short-dialogue-interview",
+            "title": "حوار قصير أو مقابلة مع شخصية - موقف نقدي",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5547/video/909556"
+          },
+          {
+            "id": "opinion-paragraph",
+            "title": "كتابة فقرة تعبر عن رأي",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5792/video/909533"
+          },
+          {
+            "id": "guided-paragraph",
+            "title": "الفقرة الموجّهة",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5965/video/909513"
+          },
+          {
+            "id": "brief-narrative-paraphrase",
+            "title": "مشهد سردي موجز - إعادة صياغة فقرة بإيجاز",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/6318/video/909481"
+          },
+          {
+            "id": "life-situation-sign",
+            "title": "كتابة موقف حياتي - كتابة لوحة إرشادية",
+            "url": null
+          }
+        ]
+      },
+      {
+        "id": "qessa",
+        "name": "القصة",
+        "lectures": [
+          {
+            "id": "hekayat-al-ghareeb",
+            "title": "من روائع الأدب قصة «حكايات الغريب»",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5217/video/909574"
+          },
+          {
+            "id": "awdat-al-rooh",
+            "title": "من روائع الأدب قصة «عودة الروح» + تدريبات الحصة",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5792/video/909537"
+          },
+          {
+            "id": "kefah-teeba",
+            "title": "من روائع الأدب قصة «كفاح طيبة»",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/6158/video/909497"
+          },
+          {
+            "id": "al-ard",
+            "title": "من روائع الأدب قصة «الأرض»",
+            "url": null
+          }
+        ]
+      },
+      {
+        "id": "notq-wa-emlaa",
+        "name": "النطق والإملاء",
+        "lectures": [
+          {
+            "id": "hamzat-alqat-wa-wasl",
+            "title": "همزة القطع وألف الوصل",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5792/video/909531"
+          },
+          {
+            "id": "al-hamza-al-motawasseta",
+            "title": "الهمزة المتوسطة",
+            "url": "https://bassthalk.com/userprofile/courses/course/1731/sections/5965/video/909510"
+          },
+          {
+            "id": "hamza-final-ta-sun-moon",
+            "title": "الهمزة المتطرفة، والتاء، وأل الشمسية والقمرية",
+            "url": null
+          }
+        ]
+      }
+    ]
+  }
+}

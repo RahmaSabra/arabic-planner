@@ -3,8 +3,9 @@ export default function App() {
     <>
       <div className="gradient gradient-one" />
       <div className="gradient gradient-two" />
-
-      <h1 className="glass w-fit p-1 rounded-lg">عربي</h1>
+      <div className="flex justify-center items-center h-screen">
+        <h1 className="glass w-fit p-1 rounded-lg">مراجعه عربي</h1>
+      </div>
     </>
   );
 }
