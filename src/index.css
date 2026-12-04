@@ -1,5 +1,30 @@
 @import url("https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap");
+@import "tailwindcss";
 @import "./styles/glass.css";
+
+@property --x-one {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 15%;
+}
+
+@property --y-one {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 15%;
+}
+
+@property --x-two {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 85%;
+}
+
+@property --y-two {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 15%;
+}
 
 @theme {
   --font-sans: "Almarai", sans-serif;
@@ -13,14 +38,26 @@
 
 body {
   min-height: 100vh;
+  --x: 15%;
+  --y: 15%;
 
   background:
-    radial-gradient(circle at 15% 15%, rgb(91, 105, 139), transparent 50%),
-    radial-gradient(circle at 15% 15%, rgb(45, 45, 55), transparent 85%),
-    radial-gradient(circle at 90% 20%, rgb(255, 211, 145), transparent 50%),
-    linear-gradient(135deg, #8991e8, #c38bcf, #ffc3d1);
+    radial-gradient(
+      circle at var(--x-one) var(--y-one),
+      #625daf,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at var(--x-two) var(--y-two),
+      #55b9b0,
+      transparent 50%
+    ),
+    linear-gradient(135deg, #e77f9f, #9280d5, #e8c36a, #e58d78);
 
   background-attachment: fixed;
+  animation:
+    move-one 3s ease-in-out infinite alternate,
+    move-two 3s ease-in-out infinite alternate;
 }
 
 body::before {
@@ -39,5 +76,29 @@ body::before {
     transparent 5px
   );
 
-  opacity: 0.6;
+  opacity: 1;
+}
+
+@keyframes move-one {
+  from {
+    --x-one: 15%;
+    --y-one: 15%;
+  }
+
+  to {
+    --x-one: 40%;
+    --y-one: 10%;
+  }
+}
+
+@keyframes move-two {
+  from {
+    --x-two: 60%;
+    --y-two: 20%;
+  }
+
+  to {
+    --x-two: 100%;
+    --y-two: 30%;
+  }
 }

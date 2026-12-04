@@ -1,9 +1,10 @@
 export default function App() {
   return (
-    <main className="flex justify-center items-center">
-      <div className="glass p-2 rounded-2xl text-white">
-        <h1>الانسان</h1>
-      </div>
-    </main>
+    <>
+      <div className="gradient gradient-one" />
+      <div className="gradient gradient-two" />
+
+      <h1 className="glass w-fit p-1 rounded-lg">عربي</h1>
+    </>
   );
 }
