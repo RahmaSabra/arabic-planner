@@ -8,37 +8,37 @@ export default function SectionNav({ onSectionChange }: SectionNavProps) {
   return (
     <div className="flex flex-row md:flex-col gap-1 md:gap-2 mx-2">
       <button
-        className="glass rounded-md p-0.5 md:p-1 text-sm md:text-lg cursor-pointer"
+        className="section-button glass"
         onClick={() => onSectionChange("nahw")}
       >
         النحو
       </button>
       <button
-        className="glass rounded-md p-0.5 md:p-1 text-sm md:text-lg cursor-pointer"
+        className="section-button glass"
         onClick={() => onSectionChange("balagha")}
       >
         البلاغة
       </button>
       <button
-        className="glass rounded-md p-0.5 md:p-1 text-sm md:text-lg cursor-pointer"
+        className="section-button glass"
         onClick={() => onSectionChange("nosoos")}
       >
         النصوص
       </button>
       <button
-        className="glass rounded-md p-0.5 md:p-1 text-sm md:text-lg cursor-pointer"
+        className="section-button glass"
         onClick={() => onSectionChange("ta3beer")}
       >
         التعبير
       </button>
       <button
-        className="glass rounded-md p-0.5 md:p-1 text-sm md:text-lg cursor-pointer"
+        className="section-button glass"
         onClick={() => onSectionChange("qessa")}
       >
         القصة
       </button>
       <button
-        className="glass rounded-md p-0.5 md:p-1 text-sm md:text-lg cursor-pointer"
+        className="section-button glass"
         onClick={() => onSectionChange("notq-emlaa")}
       >
         النطق والإملاء
