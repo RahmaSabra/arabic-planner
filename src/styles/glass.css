@@ -1,6 +1,6 @@
 @layer components {
   .glass {
-    @apply relative backdrop-blur-md shadow-lg text-white;
+    @apply relative backdrop-blur-md shadow-xl text-white;
     background: linear-gradient(
       to bottom,
       rgba(255, 255, 255, 0.25),

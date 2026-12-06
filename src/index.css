@@ -4,7 +4,7 @@
 
 @layer components {
   .section-button {
-    @apply rounded-md p-0.5 md:p-2 text-sm md:text-lg cursor-pointer;
+    @apply rounded-lg p-1 md:p-2 text-sm md:text-lg cursor-pointer;
   }
 }
 
