@@ -11,7 +11,7 @@ export default function SectionNav({
   activeSection,
 }: SectionNavProps) {
   return (
-    <div className="flex flex-row gap-1 md:gap-2.5 mx-2 glass-texture py-2 px-4 rounded-2xl">
+    <div className="flex flex-row gap-1 md:gap-2.5 mx-2 glass py-2 px-4 rounded-2xl">
       <button
         className={clsx(
           "section-button",
