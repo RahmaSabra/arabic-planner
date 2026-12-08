@@ -50,7 +50,7 @@ export default function LectureList({
           </div>
           <div className="relative">
             {isMenuOpen && (
-              <div className="absolute bottom-full left-0 z-50 flex flex-col w-max px-2 py-1 rounded-xl bg-[#9280d5]/75 font-bold text-xs md:text-base mb-3">
+              <div className="absolute bottom-full left-0 z-50 flex flex-col w-max px-2 py-1 rounded-xl bg-[#9280d5]/75 font-bold text-xs md:text-base mb-">
                 {status === "انتهى" ? (
                   <div className="flex flex-row gap-0.5">
                     <img src={restart} alt="restart icon" width={20} />
@@ -95,6 +95,37 @@ export default function LectureList({
                       </button>
                     </div>
                   </div>
+                ) : status === "بدأ" ? (
+                  <div className="flex flex-col gap-0.5">
+                    <div className="flex flex-row gap-0.5">
+                      <img
+                        src={completedIcon}
+                        alt="completed icon"
+                        width={20}
+                      />
+                      <button
+                        className="whitespace-nowrap border-b border-white pb-0.5 cursor-pointer"
+                        onClick={() => {
+                          onStatusChange("انتهى");
+                          setMenuOpen(false);
+                        }}
+                      >
+                        إنهاء الدرس
+                      </button>
+                    </div>
+                    <div className="flex flex-row gap-0.5">
+                      <img src={restart} alt="restart icon" width={20} />
+                      <button
+                        className="whitespace-nowrap cursor-pointer"
+                        onClick={() => {
+                          onStatusChange("لم يبدأ");
+                          setMenuOpen(false);
+                        }}
+                      >
+                        إعادة البدء
+                      </button>
+                    </div>
+                  </div>
                 ) : null}
                 <div
                   className="absolute left-1/4 -bottom-3 -translate-x-1
@@ -114,7 +145,7 @@ export default function LectureList({
                   ? "border border-red-600 text-red-600"
                   : status === "بدأ"
                     ? "border border-yellow-500 text-yellow-500"
-                    : "border border-green-400 text-green-400",
+                    : "border border-green-500 text-green-500",
               )}
             >
               {status}
