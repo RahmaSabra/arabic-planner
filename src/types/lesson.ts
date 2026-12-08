@@ -1,4 +1,4 @@
-export type LessonStatus = "unopened" | "opened" | "finished";
+export type LessonStatus = "بدأ" | "لم يبدأ" | "انتهى";
 
 export type LessonProgress = {
   [lessonId: string]: LessonStatus;

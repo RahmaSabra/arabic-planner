@@ -16,10 +16,10 @@ export default function LectureList({
   lessonsProgress,
 }: LectureListProps) {
   return (
-    <div className="bg-white flex justify-center items-center h-80 w-3xl rounded-3xl">
+    <div className="glass glass-texture w-fit px-4 md:px-12 py-2  md:py-4 flex flex-col justify-between items-center">
       <LectureItem
         lecture={lecture}
-        status={lessonsProgress[lecture.id] ?? "unopened"}
+        status={lessonsProgress[lecture.id] ?? "لم يبدأ"}
         onStatusChange={(status) => onStatusChange(lecture.id, status)}
       />
     </div>
