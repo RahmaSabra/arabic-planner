@@ -1,13 +1,35 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import restart from "../assets/icons/restart.svg";
-import pause from "../assets/icons/pause.svg";
 
 export default function Timer() {
   const [secondsLeft, setSecondsLeft] = useState(1800);
-  const [selectedDuration, setSelectedDuration] = useState(20);
+  const [selectedDuration, setSelectedDuration] = useState(30);
+  const [isRunning, setIsRunning] = useState(false);
 
   const minutes = Math.floor(secondsLeft / 60);
   const seconds = secondsLeft % 60;
+
+  const handleDurationChange = (duration: number) => {
+    setIsRunning(false);
+    setSelectedDuration(duration);
+    setSecondsLeft(duration * 60);
+  };
+
+  useEffect(() => {
+    if (!isRunning) return;
+
+    const interval = setInterval(() => {
+      setSecondsLeft((prev) => Math.max(prev - 1, 0));
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [isRunning]);
+
+  useEffect(() => {
+    if (secondsLeft === 0) {
+      setIsRunning(false);
+    }
+  }, [secondsLeft]);
 
   return (
     <div className="flex flex-col justify-center items-center gap-4 glass-texture px-6 md:px-4 py-8 md:py-12 rounded-4xl w-4/5 md:w-1/2">
@@ -18,7 +40,7 @@ export default function Timer() {
               ? " bg-[#9280d5]/75 rounded-full px-1 md:px-4 py-0.5 md:py-2 cursor-pointer text-base md:text-lg text-center"
               : "px-1 md:px-4 py-0.5 md:py-2 cursor-pointer text-base md:text-lg text-center"
           }
-          onClick={() => setSelectedDuration(20)}
+          onClick={() => handleDurationChange(20)}
         >
           ٢٠ دقيقة
         </div>
@@ -28,7 +50,7 @@ export default function Timer() {
               ? " bg-[#9280d5]/75 rounded-full px-1 md:px-4 py-0.5 md:py-2 cursor-pointer text-base md:text-lg text-center"
               : "px-1 md:px-4 py-0.5 md:py-2 cursor-pointer text-base md:text-lg text-center"
           }
-          onClick={() => setSelectedDuration(30)}
+          onClick={() => handleDurationChange(30)}
         >
           ٣٠ دقيقة
         </div>
@@ -38,25 +60,32 @@ export default function Timer() {
               ? " bg-[#9280d5]/75 rounded-full px-1 md:px-4 py-0.5 md:py-2 cursor-pointer text-base md:text-lg text-center"
               : "px-1 md:px-4 py-0.5 md:py-2 cursor-pointer text-base md:text-lg text-center"
           }
-          onClick={() => setSelectedDuration(40)}
+          onClick={() => handleDurationChange(40)}
         >
           ٤٠ دقيقة
         </div>
       </div>
 
       <p className="text-9xl md:text-[12rem]">
-        {minutes}:{seconds}
+        {String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
       </p>
 
-      <button className="rounded-full bg-[#9280d5] px-12 md:px-16 py-2 md:py-4 text-xl md:text-2xl cursor-pointer">
-        ابدأ
-      </button>
       <div className="flex flex-row gap-3">
-        <button className="glass rounded-full p-1 cursor-pointer">
-          <img src={restart} alt="restart button" width={30} />
+        <button
+          className="rounded-full bg-[#9280d5] px-12 md:px-16 py-2 md:py-4 text-xl md:text-2xl cursor-pointer"
+          onClick={() => setIsRunning((prev) => !prev)}
+        >
+          {isRunning ? "ايقاف" : "بدأ"}
         </button>
-        <button className="glass rounded-full p-1 cursor-pointer">
-          <img src={pause} alt="pause button" width={30} />
+
+        <button
+          className="glass rounded-full px-2 md:px-4 py-2 md:py-4 cursor-pointer"
+          onClick={() => {
+            setIsRunning(false);
+            setSecondsLeft(selectedDuration * 60);
+          }}
+        >
+          <img src={restart} alt="restart button" width={30} />
         </button>
       </div>
     </div>
