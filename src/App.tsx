@@ -9,12 +9,22 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<Section>("nahw");
   const [lessonsProgress, setLessonsProgress] = useState<LessonProgress>({});
 
-  function updateLessonStatus(id: string, status: LessonStatus) {
+  const updateLessonStatus = (
+    lectureId: string,
+    taskId: "watch" | "practice",
+    status: LessonStatus,
+  ) => {
     setLessonsProgress((prev) => ({
       ...prev,
-      [id]: status,
+      [lectureId]: {
+        ...(prev[lectureId] ?? {
+          watch: "لم يبدأ",
+          practice: "لم يبدأ",
+        }),
+        [taskId]: status,
+      },
     }));
-  }
+  };
 
   return (
     <div className="relative flex min-h-screen flex-col gap-4 justify-center items-center">

@@ -1,5 +1,8 @@
-export type LessonStatus = "بدأ" | "لم يبدأ" | "انتهى";
+export type LessonStatus = "لم يبدأ" | "بدأ" | "انتهى";
 
-export type LessonProgress = {
-  [lessonId: string]: LessonStatus;
+export type TaskProgress = {
+  watch: LessonStatus;
+  practice: LessonStatus;
 };
+
+export type LessonProgress = Record<string, TaskProgress>;

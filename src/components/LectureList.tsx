@@ -6,8 +6,13 @@ const lecture = {
   title: "الأسماء الخمسة",
   url: "https://bassthalk.com/userprofile/courses/course/1731/sections/4675/video/909631",
 };
+
 type LectureListProps = {
-  onStatusChange: (id: string, status: LessonStatus) => void;
+  onStatusChange: (
+    lectureId: string,
+    taskId: "watch" | "practice",
+    status: LessonStatus,
+  ) => void;
   lessonsProgress: LessonProgress;
 };
 
@@ -15,12 +20,20 @@ export default function LectureList({
   onStatusChange,
   lessonsProgress,
 }: LectureListProps) {
+  const progress = lessonsProgress[lecture.id] ?? {
+    watch: "لم يبدأ",
+    practice: "لم يبدأ",
+  };
+
   return (
-    <div className="glass glass-texture w-fit px-4 md:px-12 py-2  md:py-4 flex flex-col justify-between items-center">
+    <div className="glass glass-texture w-fit px-4 md:px-12 py-2 md:py-4 flex flex-col justify-between items-center">
       <LectureItem
         lecture={lecture}
-        status={lessonsProgress[lecture.id] ?? "لم يبدأ"}
-        onStatusChange={(status) => onStatusChange(lecture.id, status)}
+        watchStatus={progress.watch}
+        practiceStatus={progress.practice}
+        onStatusChange={(taskId, status) =>
+          onStatusChange(lecture.id, taskId, status)
+        }
       />
     </div>
   );
