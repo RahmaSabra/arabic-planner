@@ -92,12 +92,12 @@
           {
             "id": "al-majaz-al-morsal-review",
             "title": "مراجعة على المجاز المرسل",
-            "url": null
+            "url": "/"
           },
           {
             "id": "al-mohassenat-al-lafzeya",
             "title": "المحسنات اللفظية «مراجعة على ما سبق»",
-            "url": null,
+            "url": "/",
             "optional": true
           }
         ]
@@ -144,17 +144,17 @@
           {
             "id": "human-rights",
             "title": "تدريبات على نص «بين الذوق والعقل»",
-            "url": null
+            "url": "/"
           },
           {
             "id": "nosoos-lecture-9",
             "title": "نص «أثر الكلمة وحفظ اللسان»",
-            "url": null
+            "url": "/"
           },
           {
             "id": "nosoos-lecture-10",
             "title": "نص «حقوق الإنسان بين العالمية والخصوصية»",
-            "url": null
+            "url": "/"
           }
         ]
       },
@@ -195,7 +195,7 @@
           {
             "id": "life-situation-sign",
             "title": "كتابة موقف حياتي - كتابة لوحة إرشادية",
-            "url": null
+            "url": "/"
           }
         ]
       },
@@ -221,7 +221,7 @@
           {
             "id": "al-ard",
             "title": "من روائع الأدب قصة «الأرض»",
-            "url": null
+            "url": "/"
           }
         ]
       },
@@ -242,7 +242,7 @@
           {
             "id": "hamza-final-ta-sun-moon",
             "title": "الهمزة المتطرفة، والتاء، وأل الشمسية والقمرية",
-            "url": null
+            "url": "/"
           }
         ]
       }

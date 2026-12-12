@@ -1,17 +1,13 @@
 import { useState } from "react";
 import Task from "./Task";
-import type { LessonStatus } from "../types/lesson";
+import type { LessonStatus, Lecture } from "../types/lesson";
 import arrow from "../assets/icons/arrow.svg";
 import book from "../assets/icons/book.svg";
 import playCircle from "../assets/icons/play-cricle.svg";
 import clock from "../assets/icons/clock.svg";
 
 type LectureListProps = {
-  lecture: {
-    id: string;
-    title: string;
-    url: string;
-  };
+  lecture: Lecture;
   watchStatus: LessonStatus;
   practiceStatus: LessonStatus;
 
@@ -25,7 +21,6 @@ export default function LectureList({
   onStatusChange,
 }: LectureListProps) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="glass w-75 md:w-xl rounded-lg px-3 py-1">
       <div className="flex flex-row justify-between items-center">
@@ -56,7 +51,7 @@ export default function LectureList({
             title="التطبيق"
             status={practiceStatus}
             onStatusChange={(status) => onStatusChange("practice", status)}
-            url="#"
+            url="/timer"
           />
         </div>
       )}

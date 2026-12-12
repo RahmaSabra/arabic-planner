@@ -42,9 +42,9 @@ export default function SectionNav({
       <button
         className={clsx(
           "section-button",
-          activeSection === "ta3beer" ? "glass" : "border border-transparent",
+          activeSection === "taabeer" ? "glass" : "border border-transparent",
         )}
-        onClick={() => onSectionChange("ta3beer")}
+        onClick={() => onSectionChange("taabeer")}
       >
         التعبير
       </button>
@@ -60,11 +60,11 @@ export default function SectionNav({
       <button
         className={clsx(
           "section-button",
-          activeSection === "notq-emlaa"
+          activeSection === "notq-wa-emlaa"
             ? "glass"
             : "border border-transparent",
         )}
-        onClick={() => onSectionChange("notq-emlaa")}
+        onClick={() => onSectionChange("notq-wa-emlaa")}
       >
         الإملاء
       </button>

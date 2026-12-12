@@ -2,6 +2,6 @@ export type Section =
   | "nahw"
   | "balagha"
   | "nosoos"
-  | "ta3beer"
+  | "taabeer"
   | "qessa"
-  | "notq-emlaa";
+  | "notq-wa-emlaa";

@@ -108,3 +108,11 @@ body::before {
     --y-two: 30%;
   }
 }
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  scrollbar-width: none;
+}

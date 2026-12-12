@@ -5,4 +5,9 @@ export type TaskProgress = {
   practice: LessonStatus;
 };
 
+export type Lecture = {
+  id: string;
+  title: string;
+  url: string;
+};
 export type LessonProgress = Record<string, TaskProgress>;

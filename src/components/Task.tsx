@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { Link } from "react-router-dom";
 
 import { useState } from "react";
 import type { LessonStatus } from "../types/lesson";
@@ -22,6 +23,7 @@ export default function Task({
   url,
 }: TaskProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const isInternal = url.startsWith("/");
   return (
     <div className="flex flex-row justify-between items-center text-sm md:text-base glass px-2 md:px-3 py-1 rounded-md mt-2">
       <div className="flex flex-row gap-1 text-sm md:text-lg font-semibold">
@@ -129,15 +131,25 @@ export default function Task({
         </button>
       </div>
 
-      <a
-        href={url}
-        target="_blank"
-        rel="noreferrer"
-        onClick={() => onStatusChange("بدأ")}
-        className="glass rounded-full px-3"
-      >
-        ابدأ
-      </a>
+      {isInternal ? (
+        <Link
+          to={url}
+          onClick={() => onStatusChange("بدأ")}
+          className="glass rounded-full px-3"
+        >
+          ابدأ
+        </Link>
+      ) : (
+        <a
+          href={url}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => onStatusChange("بدأ")}
+          className="glass rounded-full px-3"
+        >
+          ابدأ
+        </a>
+      )}
     </div>
   );
 }
