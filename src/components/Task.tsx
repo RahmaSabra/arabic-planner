@@ -8,6 +8,7 @@ import playCircle from "../assets/icons/play-cricle.svg";
 import completedIcon from "../assets/icons/completed.svg";
 
 type TaskProps = {
+  taskType: "watch" | "practice";
   icon: string;
   title: string;
   status: LessonStatus;
@@ -16,6 +17,7 @@ type TaskProps = {
 };
 
 export default function Task({
+  taskType,
   icon,
   title,
   status,
@@ -23,7 +25,9 @@ export default function Task({
   url,
 }: TaskProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const canOpenMenu = taskType === "watch" || status !== "لم يبدأ";
   const isInternal = url.startsWith("/");
+
   return (
     <div className="flex flex-row justify-between items-center text-sm md:text-base glass px-2 md:px-3 py-1 rounded-md mt-2">
       <div className="flex flex-row gap-1 text-sm md:text-lg font-semibold">
@@ -32,64 +36,10 @@ export default function Task({
       </div>
 
       <div className="relative">
-        {menuOpen && (
+        {menuOpen && canOpenMenu && (
           <div className="absolute bottom-full left-0 z-50 flex flex-col w-max px-2 py-1 rounded-xl bg-[#9280d5]/75 font-bold text-xs md:text-base mb-3">
-            {status === "انتهى" ? (
-              <div className="flex flex-row gap-0.5">
-                <img src={restart} alt="restart icon" width={20} />
-                <button
-                  className="whitespace-nowrap cursor-pointer"
-                  onClick={() => {
-                    onStatusChange("لم يبدأ");
-                    setMenuOpen(false);
-                  }}
-                >
-                  إعادة البدء
-                </button>
-              </div>
-            ) : status === "لم يبدأ" ? (
-              <div className="flex flex-col gap-0.5">
-                <div className="flex flex-row gap-0.5">
-                  <img src={playCircle} alt="play icon" width={20} />
-                  <button
-                    className="whitespace-nowrap border-b border-white pb-0.5 cursor-pointer"
-                    onClick={() => {
-                      onStatusChange("بدأ");
-                      setMenuOpen(false);
-                    }}
-                  >
-                    بدأ الدرس
-                  </button>
-                </div>
-
-                <div className="flex flex-row gap-0.5">
-                  <img src={completedIcon} alt="completed icon" width={20} />
-                  <button
-                    className="whitespace-nowrap cursor-pointer"
-                    onClick={() => {
-                      onStatusChange("انتهى");
-                      setMenuOpen(false);
-                    }}
-                  >
-                    إنهاء الدرس
-                  </button>
-                </div>
-              </div>
-            ) : status === "بدأ" ? (
-              <div className="flex flex-col gap-0.5">
-                <div className="flex flex-row gap-0.5">
-                  <img src={completedIcon} alt="completed icon" width={20} />
-                  <button
-                    className="whitespace-nowrap border-b border-white pb-0.5 cursor-pointer"
-                    onClick={() => {
-                      onStatusChange("انتهى");
-                      setMenuOpen(false);
-                    }}
-                  >
-                    إنهاء الدرس
-                  </button>
-                </div>
-
+            {taskType === "watch" ? (
+              status === "انتهى" ? (
                 <div className="flex flex-row gap-0.5">
                   <img src={restart} alt="restart icon" width={20} />
                   <button
@@ -102,6 +52,75 @@ export default function Task({
                     إعادة البدء
                   </button>
                 </div>
+              ) : status === "لم يبدأ" ? (
+                <div className="flex flex-col gap-0.5">
+                  <div className="flex flex-row gap-0.5">
+                    <img src={playCircle} alt="play icon" width={20} />
+                    <button
+                      className="whitespace-nowrap border-b border-white pb-0.5 cursor-pointer"
+                      onClick={() => {
+                        onStatusChange("بدأ");
+                        setMenuOpen(false);
+                      }}
+                    >
+                      بدأ الدرس
+                    </button>
+                  </div>
+
+                  <div className="flex flex-row gap-0.5">
+                    <img src={completedIcon} alt="completed icon" width={20} />
+                    <button
+                      className="whitespace-nowrap cursor-pointer"
+                      onClick={() => {
+                        onStatusChange("انتهى");
+                        setMenuOpen(false);
+                      }}
+                    >
+                      إنهاء الدرس
+                    </button>
+                  </div>
+                </div>
+              ) : status === "بدأ" ? (
+                <div className="flex flex-col gap-0.5">
+                  <div className="flex flex-row gap-0.5">
+                    <img src={completedIcon} alt="completed icon" width={20} />
+                    <button
+                      className="whitespace-nowrap border-b border-white pb-0.5 cursor-pointer"
+                      onClick={() => {
+                        onStatusChange("انتهى");
+                        setMenuOpen(false);
+                      }}
+                    >
+                      إنهاء الدرس
+                    </button>
+                  </div>
+
+                  <div className="flex flex-row gap-0.5">
+                    <img src={restart} alt="restart icon" width={20} />
+                    <button
+                      className="whitespace-nowrap cursor-pointer"
+                      onClick={() => {
+                        onStatusChange("لم يبدأ");
+                        setMenuOpen(false);
+                      }}
+                    >
+                      إعادة البدء
+                    </button>
+                  </div>
+                </div>
+              ) : null
+            ) : status !== "لم يبدأ" ? (
+              <div className="flex flex-row gap-0.5">
+                <img src={restart} alt="restart icon" width={20} />
+                <button
+                  className="whitespace-nowrap cursor-pointer"
+                  onClick={() => {
+                    onStatusChange("لم يبدأ");
+                    setMenuOpen(false);
+                  }}
+                >
+                  إعادة البدء
+                </button>
               </div>
             ) : null}
 

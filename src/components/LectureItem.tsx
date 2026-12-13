@@ -40,6 +40,7 @@ export default function LectureList({
       {isExpanded && (
         <div className="flex flex-col">
           <Task
+            taskType="watch"
             icon={playCircle}
             title="المشاهده"
             status={watchStatus}
@@ -47,11 +48,12 @@ export default function LectureList({
             url={lecture.url}
           />
           <Task
+            taskType="practice"
             icon={clock}
             title="التطبيق"
             status={practiceStatus}
             onStatusChange={(status) => onStatusChange("practice", status)}
-            url="/timer"
+            url={`/timer/${lecture.id}`}
           />
         </div>
       )}

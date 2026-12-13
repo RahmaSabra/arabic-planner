@@ -1,8 +1,18 @@
 import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import type { LessonStatus } from "../types/lesson";
 import restart from "../assets/icons/restart.svg";
 import BackgroundDecorations from "../components/BackgroundDecorations";
 
-export default function Timer() {
+type TimerProps = {
+  onStatusChange: (
+    lectureId: string,
+    taskId: "watch" | "practice",
+    status: LessonStatus,
+  ) => void;
+};
+export default function Timer({ onStatusChange }: TimerProps) {
+  const { lectureId } = useParams();
   const [secondsLeft, setSecondsLeft] = useState(1800);
   const [selectedDuration, setSelectedDuration] = useState(30);
   const [isRunning, setIsRunning] = useState(false);
@@ -29,8 +39,12 @@ export default function Timer() {
   useEffect(() => {
     if (secondsLeft === 0) {
       setIsRunning(false);
+
+      if (lectureId) {
+        onStatusChange(lectureId, "practice", "انتهى");
+      }
     }
-  }, [secondsLeft]);
+  }, [secondsLeft, lectureId, onStatusChange]);
 
   return (
     <div className="relative flex min-h-screen flex-col gap-4 justify-center items-center">
@@ -89,6 +103,10 @@ export default function Timer() {
               onClick={() => {
                 setIsRunning(false);
                 setSecondsLeft(selectedDuration * 60);
+
+                if (lectureId) {
+                  onStatusChange(lectureId, "practice", "لم يبدأ");
+                }
               }}
             >
               <img src={restart} alt="restart button" width={30} />

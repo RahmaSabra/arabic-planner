@@ -6,28 +6,20 @@ import SectionNav from "../components/SectionNav";
 import LectureList from "../components/LectureList";
 import BackgroundDecorations from "../components/BackgroundDecorations";
 
-export default function Home() {
-  const [activeSection, setActiveSection] = useState<Section>("nahw");
-  const [lessonsProgress, setLessonsProgress] = useState<LessonProgress>({});
-  const activeSectionData = syllabus.course.lectures.find(
-    (subject) => subject.id === activeSection,
-  );
-  const updateLessonStatus = (
+type HomeProps = {
+  lessonsProgress: LessonProgress;
+  onStatusChange: (
     lectureId: string,
     taskId: "watch" | "practice",
     status: LessonStatus,
-  ) => {
-    setLessonsProgress((prev) => ({
-      ...prev,
-      [lectureId]: {
-        ...(prev[lectureId] ?? {
-          watch: "لم يبدأ",
-          practice: "لم يبدأ",
-        }),
-        [taskId]: status,
-      },
-    }));
-  };
+  ) => void;
+};
+
+export default function Home({ lessonsProgress, onStatusChange }: HomeProps) {
+  const [activeSection, setActiveSection] = useState<Section>("nahw");
+  const activeSectionData = syllabus.course.lectures.find(
+    (subject) => subject.id === activeSection,
+  );
 
   return (
     <div className="relative flex min-h-screen flex-col gap-4 justify-center items-center">
@@ -43,7 +35,7 @@ export default function Home() {
           <LectureList
             lectures={activeSectionData?.lectures ?? []}
             lessonsProgress={lessonsProgress}
-            onStatusChange={updateLessonStatus}
+            onStatusChange={onStatusChange}
           />
         </>
       </main>

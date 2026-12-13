@@ -17,7 +17,7 @@ export default function LectureList({
   lessonsProgress,
 }: LectureListProps) {
   return (
-    <div className="glass overflow-y-auto no-scrollbar max-h-150 glass-texture w-fit px-4 md:px-12 py-2 md:py-4 flex flex-col gap-3 justify-between items-center">
+    <div className="glass overflow-y-auto no-scrollbar max-h-150 glass-texture w-fit px-4 md:px-12 py-4 md:py-8 flex flex-col gap-3 justify-between items-center">
       {lectures.map((lecture) => {
         const progress = lessonsProgress[lecture.id] ?? {
           watch: "لم يبدأ",
