@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import type { LessonStatus } from "../types/lesson";
 import restart from "../assets/icons/restart.svg";
-import playCircle from "../assets/icons/play-cricle.svg";
 import completedIcon from "../assets/icons/completed.svg";
 
 type TaskProps = {
