@@ -25,7 +25,7 @@ export default function Task({
   url,
 }: TaskProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const canOpenMenu = taskType === "watch" || status !== "لم يبدأ";
+  const canOpenMenu = status !== "لم يبدأ";
   const isInternal = url.startsWith("/");
 
   return (
@@ -51,34 +51,6 @@ export default function Task({
                   >
                     إعادة البدء
                   </button>
-                </div>
-              ) : status === "لم يبدأ" ? (
-                <div className="flex flex-col gap-0.5">
-                  <div className="flex flex-row gap-0.5">
-                    <img src={playCircle} alt="play icon" width={20} />
-                    <button
-                      className="whitespace-nowrap border-b border-white pb-0.5 cursor-pointer"
-                      onClick={() => {
-                        onStatusChange("بدأ");
-                        setMenuOpen(false);
-                      }}
-                    >
-                      بدأ الدرس
-                    </button>
-                  </div>
-
-                  <div className="flex flex-row gap-0.5">
-                    <img src={completedIcon} alt="completed icon" width={20} />
-                    <button
-                      className="whitespace-nowrap cursor-pointer"
-                      onClick={() => {
-                        onStatusChange("انتهى");
-                        setMenuOpen(false);
-                      }}
-                    >
-                      إنهاء الدرس
-                    </button>
-                  </div>
                 </div>
               ) : status === "بدأ" ? (
                 <div className="flex flex-col gap-0.5">
@@ -109,7 +81,7 @@ export default function Task({
                   </div>
                 </div>
               ) : null
-            ) : status !== "لم يبدأ" ? (
+            ) : (
               <div className="flex flex-row gap-0.5">
                 <img src={restart} alt="restart icon" width={20} />
                 <button
@@ -122,7 +94,7 @@ export default function Task({
                   إعادة البدء
                 </button>
               </div>
-            ) : null}
+            )}
 
             <div
               className="absolute -bottom-3 -translate-x-1
