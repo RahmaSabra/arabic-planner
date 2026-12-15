@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import type { LessonStatus } from "../types/lesson";
+import timerComplete from "../assets/sounds/timer-complete.mp3";
 import restart from "../assets/icons/restart.svg";
 import BackgroundDecorations from "../components/BackgroundDecorations";
 
@@ -39,6 +40,9 @@ export default function Timer({ onStatusChange }: TimerProps) {
   useEffect(() => {
     if (secondsLeft === 0) {
       setIsRunning(false);
+
+      const audio = new Audio(timerComplete);
+      audio.play();
 
       if (lectureId) {
         onStatusChange(lectureId, "practice", "انتهى");
