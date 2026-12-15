@@ -89,8 +89,9 @@ export default function Timer({ onStatusChange }: TimerProps) {
             </div>
           </div>
 
-          <p className="text-9xl md:text-[12rem]">
-            {String(minutes).padStart(2, "0")}:
+          <p className="text-8xl md:text-[12rem]">
+            {String(minutes).padStart(2, "0")}
+            <span className="relative -top-10">:</span>
             {String(seconds).padStart(2, "0")}
           </p>
 
